@@ -5,7 +5,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo 'Cloning repository'
-                git 'https://github.com/sweta-suman1/MSC-IT-P1.git'
+                git 'https://github.com/ANONYMOUSDAWGG/DevOps-Lecture.git'
             }
         }
 
