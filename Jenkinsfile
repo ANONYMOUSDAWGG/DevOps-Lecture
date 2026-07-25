@@ -1,28 +1,30 @@
 pipeline {
-  agent any
+    agent any
 
-  stages {
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Cloning repository'
+                git 'https://github.com/sweta-suman1/MSC-IT-P1.git'
+            }
+        }
 
-    stage('Checkout Code') {
-      steps {
-        echo "Downloading source code from Github..."
-        checkout scm
-      }
+        stage('Build') {
+            steps {
+                echo 'Building application'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running tests'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application'
+            }
+        }
     }
-
-    stage('Show Files') {
-      steps {
-        sh 'pwd'
-        sh 'ls - la'
-      }
-    }
-
-  }
-
-  post {
-    success {
-      echo 'Repository downloaded successfully!'
-    }
-  }
 }
-        
